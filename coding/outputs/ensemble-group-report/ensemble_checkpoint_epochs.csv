@@ -1,0 +1,11 @@
+group,seed,checkpoint_epoch
+consecutive,42,38
+consecutive,43,50
+consecutive,44,45
+consecutive,45,49
+consecutive,46,46
+mixed,42,38
+mixed,56,39
+mixed,60,44
+mixed,35,50
+mixed,48,47

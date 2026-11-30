@@ -1,0 +1,23 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Sarabun, Thonburi, sans-serif","fontSize":"18px","lineColor":"#587187"},"flowchart":{"nodeSpacing":32,"rankSpacing":39,"padding":14,"curve":"basis"}}}%%
+flowchart TD
+    data["ข้อมูลรายวัน PM2.5 และฟีเจอร์"]
+    prep["เตรียมข้อมูลตามขั้นตอนเดิมและแบ่งตามเวลา<br/>Train / Validation / Test"]
+    windows["สร้างหน้าต่างย้อนหลัง 30 แถว<br/>เพื่อทำนาย PM2.5 ของแถวถัดไป"]
+    train["เทรน LSTM แยกตาม seed<br/>ใช้ชุดเทรนเดียวกัน 50 epochs ต่อ seed"]
+    best["เลือก checkpoint ของแต่ละ seed<br/>จาก validation loss ต่ำสุด"]
+    test["ให้แต่ละโมเดลทำนาย<br/>บนชุดทดสอบเดิม 114 ตัวอย่าง"]
+    groups["กำหนดกลุ่มไว้ล่วงหน้า กลุ่มละ 5 seed<br/>เช่น 42–46 หรือ 42, 56, 60, 35, 48"]
+    avg["เฉลี่ยค่าทำนายของทั้ง 5 โมเดล<br/>น้ำหนักเท่ากันสำหรับแต่ละวัน"]
+    eval["เทียบค่าที่เฉลี่ยแล้วกับค่าอ้างอิง<br/>คำนวณ Test R² หนึ่งค่าต่อกลุ่ม"]
+
+    data --> prep --> windows --> train --> best --> test --> avg --> eval
+    groups --> avg
+
+    classDef input fill:#EAF1F7,stroke:#6F95AB,color:#19354A,stroke-width:1.3px
+    classDef operation fill:#E6F3F2,stroke:#49838D,color:#16384A,stroke-width:1.4px
+    classDef selection fill:#F7F0E4,stroke:#A87A4B,color:#493725,stroke-width:1.3px
+    classDef output fill:#18566B,stroke:#18566B,color:#FFFFFF,stroke-width:1.3px
+    class data,prep,windows input
+    class train,test,avg operation
+    class best,groups selection
+    class eval output

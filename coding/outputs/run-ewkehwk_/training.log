@@ -1,0 +1,626 @@
+No supported GPU was found.
+TensorFlow training device: CPU
+Output directory: ./outputs/run-ewkehwk_
+  datetime  PM2.5  temp  dew  humidity  precip  windspeed      AOD
+2022-01-01    NaN  28.6 24.0      77.2   0.496       21.7      NaN
+2022-01-02    NaN  28.1 23.9      79.2     NaN       22.8      NaN
+2022-01-03    NaN  28.8 22.9      72.4     NaN       20.5      NaN
+2022-01-04    NaN  28.4 23.4      75.4     NaN       18.0      NaN
+2022-01-05    NaN  28.8 24.1      77.3  27.896       14.3 0.243328
+<class 'pandas.DataFrame'>
+RangeIndex: 1096 entries, 0 to 1095
+Data columns (total 8 columns):
+ #   Column     Non-Null Count  Dtype         
+---  ------     --------------  -----         
+ 0   datetime   1096 non-null   datetime64[us]
+ 1   PM2.5      887 non-null    float64       
+ 2   temp       1096 non-null   float64       
+ 3   dew        1096 non-null   float64       
+ 4   humidity   1096 non-null   float64       
+ 5   precip     700 non-null    float64       
+ 6   windspeed  1096 non-null   float64       
+ 7   AOD        1088 non-null   float64       
+dtypes: datetime64[us](1), float64(7)
+memory usage: 68.6 KB
+             dtype  non_null  null  total  null_pct
+PM2.5      float64       887   209   1096     19.07
+temp       float64      1096     0   1096      0.00
+dew        float64      1096     0   1096      0.00
+humidity   float64      1096     0   1096      0.00
+precip     float64       700   396   1096     36.13
+windspeed  float64      1096     0   1096      0.00
+AOD        float64      1088     8   1096      0.73
+                  datetime       PM2.5  ...    windspeed          AOD
+count                 1096  887.000000  ...  1096.000000  1088.000000
+mean   2023-07-02 12:00:00   70.800645  ...    21.759854     0.555841
+min    2022-01-01 00:00:00    3.333333  ...    10.300000     0.181493
+25%    2022-10-01 18:00:00   56.214286  ...    18.000000     0.426047
+50%    2023-07-02 12:00:00   73.764706  ...    21.000000     0.532428
+75%    2024-04-01 06:00:00   86.183333  ...    25.200000     0.659589
+max    2024-12-31 00:00:00  125.166667  ...   110.500000     1.240500
+std                    NaN   20.554210  ...     6.651045     0.188535
+
+[8 rows x 8 columns]
+Features with missing values: ['PM2.5', 'precip', 'AOD']
+        null_count  null_pct
+PM2.5        209.0     19.07
+precip       396.0     36.13
+AOD            8.0      0.73
+Before interpolation: 1096 rows | 613 missing values
+After interpolation : 1096 rows | 144 missing values remaining
+Before dropna: 1096 rows
+After dropna : 956 rows
+Rows removed : 140
+  datetime     PM2.5  temp  dew  humidity  precip  windspeed      AOD
+2022-01-12 53.000000  26.5 24.2      87.9  19.686       23.4 0.273216
+2022-01-13 49.916667  27.1 24.3      85.4   0.752       24.1 0.292574
+2022-01-14 46.916667  26.8 24.4      86.9  13.302       19.3 0.297154
+2022-01-15 52.750000  26.9 24.5      87.1   3.657       16.6 0.286955
+2022-01-16 52.125000  27.1 25.3      90.0  11.826       14.6 0.261978
+Rows: 956
+Total missing values: 0
+Status: dataset is clean — no missing values remain.
+[[4.42793462e-01 2.61538462e-01 7.46268657e-01 ... 1.20750574e-01
+  1.30738523e-01 8.66126678e-02]
+ [4.15304606e-01 3.53846154e-01 7.61194030e-01 ... 4.60674019e-03
+  1.37724551e-01 1.04892072e-01]
+ [3.88558692e-01 3.07692308e-01 7.76119403e-01 ... 8.15902148e-02
+  8.98203593e-02 1.09216527e-01]
+ ...
+ [4.29296682e-01 6.76923077e-01 7.01492537e-01 ... 3.06707070e-05
+  5.08982036e-02 3.56222558e-01]
+ [3.66579990e-01 5.23076923e-01 5.97014925e-01 ... 6.44084847e-03
+  1.89620758e-01 3.56222558e-01]
+ [3.03863299e-01 5.07692308e-01 5.97014925e-01 ... 1.02746869e-02
+  1.33732535e-01 3.56222558e-01]]
+Split sizes: train=669, validation=143, test=144
+Batch counts: train=160, validation=29, test=29
+Input shape : (4, 30, 7)
+Target shape: (4,)
+
+Training Model 1 (baseline)
+Epoch 1/50
+160/160 - 2s - 10ms/step - loss: 0.0469 - val_loss: 0.0187
+Epoch 2/50
+160/160 - 1s - 4ms/step - loss: 0.0269 - val_loss: 0.0308
+Epoch 3/50
+160/160 - 1s - 4ms/step - loss: 0.0235 - val_loss: 0.0275
+Epoch 4/50
+160/160 - 1s - 4ms/step - loss: 0.0230 - val_loss: 0.0214
+Epoch 5/50
+160/160 - 1s - 4ms/step - loss: 0.0227 - val_loss: 0.0187
+Epoch 6/50
+160/160 - 1s - 4ms/step - loss: 0.0220 - val_loss: 0.0164
+Epoch 7/50
+160/160 - 1s - 4ms/step - loss: 0.0214 - val_loss: 0.0162
+Epoch 8/50
+160/160 - 1s - 4ms/step - loss: 0.0203 - val_loss: 0.0183
+Epoch 9/50
+160/160 - 1s - 4ms/step - loss: 0.0204 - val_loss: 0.0167
+Epoch 10/50
+160/160 - 1s - 4ms/step - loss: 0.0193 - val_loss: 0.0305
+Epoch 11/50
+160/160 - 1s - 4ms/step - loss: 0.0197 - val_loss: 0.0176
+Epoch 12/50
+160/160 - 1s - 4ms/step - loss: 0.0185 - val_loss: 0.0267
+Epoch 13/50
+160/160 - 1s - 4ms/step - loss: 0.0188 - val_loss: 0.0212
+Epoch 14/50
+160/160 - 1s - 4ms/step - loss: 0.0194 - val_loss: 0.0195
+Epoch 15/50
+160/160 - 1s - 4ms/step - loss: 0.0184 - val_loss: 0.0177
+Epoch 16/50
+160/160 - 1s - 4ms/step - loss: 0.0180 - val_loss: 0.0169
+Epoch 17/50
+160/160 - 1s - 4ms/step - loss: 0.0176 - val_loss: 0.0161
+Epoch 18/50
+160/160 - 1s - 4ms/step - loss: 0.0179 - val_loss: 0.0139
+Epoch 19/50
+160/160 - 1s - 4ms/step - loss: 0.0169 - val_loss: 0.0248
+Epoch 20/50
+160/160 - 1s - 4ms/step - loss: 0.0175 - val_loss: 0.0165
+Epoch 21/50
+160/160 - 1s - 4ms/step - loss: 0.0173 - val_loss: 0.0151
+Epoch 22/50
+160/160 - 1s - 4ms/step - loss: 0.0172 - val_loss: 0.0148
+Epoch 23/50
+160/160 - 1s - 4ms/step - loss: 0.0171 - val_loss: 0.0181
+Epoch 24/50
+160/160 - 1s - 4ms/step - loss: 0.0163 - val_loss: 0.0145
+Epoch 25/50
+160/160 - 1s - 4ms/step - loss: 0.0163 - val_loss: 0.0155
+Epoch 26/50
+160/160 - 1s - 4ms/step - loss: 0.0163 - val_loss: 0.0150
+Epoch 27/50
+160/160 - 1s - 4ms/step - loss: 0.0159 - val_loss: 0.0167
+Epoch 28/50
+160/160 - 1s - 4ms/step - loss: 0.0157 - val_loss: 0.0304
+Epoch 29/50
+160/160 - 1s - 4ms/step - loss: 0.0155 - val_loss: 0.0184
+Epoch 30/50
+160/160 - 1s - 4ms/step - loss: 0.0158 - val_loss: 0.0129
+Epoch 31/50
+160/160 - 1s - 4ms/step - loss: 0.0146 - val_loss: 0.0176
+Epoch 32/50
+160/160 - 1s - 4ms/step - loss: 0.0148 - val_loss: 0.0142
+Epoch 33/50
+160/160 - 1s - 4ms/step - loss: 0.0149 - val_loss: 0.0120
+Epoch 34/50
+160/160 - 1s - 4ms/step - loss: 0.0146 - val_loss: 0.0113
+Epoch 35/50
+160/160 - 1s - 4ms/step - loss: 0.0148 - val_loss: 0.0122
+Epoch 36/50
+160/160 - 1s - 4ms/step - loss: 0.0144 - val_loss: 0.0171
+Epoch 37/50
+160/160 - 1s - 4ms/step - loss: 0.0136 - val_loss: 0.0111
+Epoch 38/50
+160/160 - 1s - 4ms/step - loss: 0.0143 - val_loss: 0.0115
+Epoch 39/50
+160/160 - 1s - 4ms/step - loss: 0.0142 - val_loss: 0.0114
+Epoch 40/50
+160/160 - 1s - 4ms/step - loss: 0.0139 - val_loss: 0.0106
+Epoch 41/50
+160/160 - 1s - 4ms/step - loss: 0.0134 - val_loss: 0.0112
+Epoch 42/50
+160/160 - 1s - 4ms/step - loss: 0.0135 - val_loss: 0.0115
+Epoch 43/50
+160/160 - 1s - 4ms/step - loss: 0.0132 - val_loss: 0.0112
+Epoch 44/50
+160/160 - 1s - 4ms/step - loss: 0.0140 - val_loss: 0.0128
+Epoch 45/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0137
+Epoch 46/50
+160/160 - 1s - 4ms/step - loss: 0.0131 - val_loss: 0.0117
+Epoch 47/50
+160/160 - 1s - 4ms/step - loss: 0.0133 - val_loss: 0.0102
+Epoch 48/50
+160/160 - 1s - 4ms/step - loss: 0.0131 - val_loss: 0.0120
+Epoch 49/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0103
+Epoch 50/50
+160/160 - 1s - 5ms/step - loss: 0.0128 - val_loss: 0.0104
+Training Loss: 0.012752
+Validation Loss: 0.010359
+
+Training model with lr_0.001_opt_adam_units_16_do_0.2
+Epoch 1/50
+160/160 - 2s - 11ms/step - loss: 0.0580 - val_loss: 0.0176
+Epoch 2/50
+160/160 - 1s - 4ms/step - loss: 0.0268 - val_loss: 0.0206
+Epoch 3/50
+160/160 - 1s - 4ms/step - loss: 0.0264 - val_loss: 0.0299
+Epoch 4/50
+160/160 - 1s - 4ms/step - loss: 0.0227 - val_loss: 0.0203
+Epoch 5/50
+160/160 - 1s - 4ms/step - loss: 0.0233 - val_loss: 0.0211
+Epoch 6/50
+160/160 - 1s - 4ms/step - loss: 0.0202 - val_loss: 0.0170
+Epoch 7/50
+160/160 - 1s - 4ms/step - loss: 0.0200 - val_loss: 0.0162
+Epoch 8/50
+160/160 - 1s - 4ms/step - loss: 0.0223 - val_loss: 0.0164
+Epoch 9/50
+160/160 - 1s - 4ms/step - loss: 0.0194 - val_loss: 0.0156
+Epoch 10/50
+160/160 - 1s - 4ms/step - loss: 0.0197 - val_loss: 0.0279
+Epoch 11/50
+160/160 - 1s - 4ms/step - loss: 0.0195 - val_loss: 0.0172
+Epoch 12/50
+160/160 - 1s - 4ms/step - loss: 0.0195 - val_loss: 0.0183
+Epoch 13/50
+160/160 - 1s - 4ms/step - loss: 0.0187 - val_loss: 0.0152
+Epoch 14/50
+160/160 - 1s - 4ms/step - loss: 0.0191 - val_loss: 0.0143
+Epoch 15/50
+160/160 - 1s - 4ms/step - loss: 0.0183 - val_loss: 0.0149
+Epoch 16/50
+160/160 - 1s - 4ms/step - loss: 0.0173 - val_loss: 0.0187
+Epoch 17/50
+160/160 - 1s - 4ms/step - loss: 0.0186 - val_loss: 0.0141
+Epoch 18/50
+160/160 - 1s - 4ms/step - loss: 0.0167 - val_loss: 0.0137
+Epoch 19/50
+160/160 - 1s - 4ms/step - loss: 0.0164 - val_loss: 0.0130
+Epoch 20/50
+160/160 - 1s - 4ms/step - loss: 0.0168 - val_loss: 0.0143
+Epoch 21/50
+160/160 - 1s - 4ms/step - loss: 0.0162 - val_loss: 0.0147
+Epoch 22/50
+160/160 - 1s - 4ms/step - loss: 0.0161 - val_loss: 0.0154
+Epoch 23/50
+160/160 - 1s - 4ms/step - loss: 0.0154 - val_loss: 0.0125
+Epoch 24/50
+160/160 - 1s - 4ms/step - loss: 0.0163 - val_loss: 0.0120
+Epoch 25/50
+160/160 - 1s - 4ms/step - loss: 0.0149 - val_loss: 0.0114
+Epoch 26/50
+160/160 - 1s - 4ms/step - loss: 0.0156 - val_loss: 0.0109
+Epoch 27/50
+160/160 - 1s - 4ms/step - loss: 0.0157 - val_loss: 0.0133
+Epoch 28/50
+160/160 - 1s - 4ms/step - loss: 0.0146 - val_loss: 0.0118
+Epoch 29/50
+160/160 - 1s - 4ms/step - loss: 0.0143 - val_loss: 0.0115
+Epoch 30/50
+160/160 - 1s - 4ms/step - loss: 0.0143 - val_loss: 0.0115
+Epoch 31/50
+160/160 - 1s - 4ms/step - loss: 0.0140 - val_loss: 0.0100
+Epoch 32/50
+160/160 - 1s - 4ms/step - loss: 0.0146 - val_loss: 0.0104
+Epoch 33/50
+160/160 - 1s - 4ms/step - loss: 0.0135 - val_loss: 0.0100
+Epoch 34/50
+160/160 - 1s - 4ms/step - loss: 0.0137 - val_loss: 0.0110
+Epoch 35/50
+160/160 - 1s - 4ms/step - loss: 0.0139 - val_loss: 0.0104
+Epoch 36/50
+160/160 - 1s - 4ms/step - loss: 0.0135 - val_loss: 0.0097
+Epoch 37/50
+160/160 - 1s - 4ms/step - loss: 0.0137 - val_loss: 0.0116
+Epoch 38/50
+160/160 - 1s - 4ms/step - loss: 0.0126 - val_loss: 0.0098
+Epoch 39/50
+160/160 - 1s - 4ms/step - loss: 0.0124 - val_loss: 0.0100
+Epoch 40/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0114
+Epoch 41/50
+160/160 - 1s - 4ms/step - loss: 0.0125 - val_loss: 0.0101
+Epoch 42/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0104
+Epoch 43/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0099
+Epoch 44/50
+160/160 - 1s - 4ms/step - loss: 0.0124 - val_loss: 0.0090
+Epoch 45/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0094
+Epoch 46/50
+160/160 - 1s - 4ms/step - loss: 0.0117 - val_loss: 0.0097
+Epoch 47/50
+160/160 - 1s - 4ms/step - loss: 0.0122 - val_loss: 0.0098
+Epoch 48/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0106
+Epoch 49/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0101
+Epoch 50/50
+160/160 - 1s - 4ms/step - loss: 0.0126 - val_loss: 0.0094
+{'R2': 0.5679377996759165, 'RMSE': np.float64(0.09717729220818902), 'MAE': 0.07435065420393676}
+
+Training model with lr_0.001_opt_rmsprop_units_16_do_0.2
+Epoch 1/50
+160/160 - 2s - 10ms/step - loss: 0.0469 - val_loss: 0.0185
+Epoch 2/50
+160/160 - 1s - 4ms/step - loss: 0.0294 - val_loss: 0.0313
+Epoch 3/50
+160/160 - 1s - 4ms/step - loss: 0.0245 - val_loss: 0.0273
+Epoch 4/50
+160/160 - 1s - 4ms/step - loss: 0.0233 - val_loss: 0.0184
+Epoch 5/50
+160/160 - 1s - 4ms/step - loss: 0.0225 - val_loss: 0.0314
+Epoch 6/50
+160/160 - 1s - 4ms/step - loss: 0.0211 - val_loss: 0.0180
+Epoch 7/50
+160/160 - 1s - 4ms/step - loss: 0.0210 - val_loss: 0.0185
+Epoch 8/50
+160/160 - 1s - 4ms/step - loss: 0.0204 - val_loss: 0.0203
+Epoch 9/50
+160/160 - 1s - 4ms/step - loss: 0.0194 - val_loss: 0.0227
+Epoch 10/50
+160/160 - 1s - 4ms/step - loss: 0.0197 - val_loss: 0.0207
+Epoch 11/50
+160/160 - 1s - 4ms/step - loss: 0.0192 - val_loss: 0.0154
+Epoch 12/50
+160/160 - 1s - 4ms/step - loss: 0.0191 - val_loss: 0.0143
+Epoch 13/50
+160/160 - 1s - 4ms/step - loss: 0.0182 - val_loss: 0.0171
+Epoch 14/50
+160/160 - 1s - 4ms/step - loss: 0.0185 - val_loss: 0.0180
+Epoch 15/50
+160/160 - 1s - 4ms/step - loss: 0.0177 - val_loss: 0.0152
+Epoch 16/50
+160/160 - 1s - 4ms/step - loss: 0.0180 - val_loss: 0.0218
+Epoch 17/50
+160/160 - 1s - 4ms/step - loss: 0.0178 - val_loss: 0.0140
+Epoch 18/50
+160/160 - 1s - 4ms/step - loss: 0.0173 - val_loss: 0.0147
+Epoch 19/50
+160/160 - 1s - 4ms/step - loss: 0.0164 - val_loss: 0.0160
+Epoch 20/50
+160/160 - 1s - 4ms/step - loss: 0.0163 - val_loss: 0.0135
+Epoch 21/50
+160/160 - 1s - 4ms/step - loss: 0.0164 - val_loss: 0.0128
+Epoch 22/50
+160/160 - 1s - 4ms/step - loss: 0.0159 - val_loss: 0.0206
+Epoch 23/50
+160/160 - 1s - 4ms/step - loss: 0.0154 - val_loss: 0.0154
+Epoch 24/50
+160/160 - 1s - 4ms/step - loss: 0.0159 - val_loss: 0.0117
+Epoch 25/50
+160/160 - 1s - 4ms/step - loss: 0.0157 - val_loss: 0.0128
+Epoch 26/50
+160/160 - 1s - 4ms/step - loss: 0.0157 - val_loss: 0.0123
+Epoch 27/50
+160/160 - 1s - 4ms/step - loss: 0.0155 - val_loss: 0.0160
+Epoch 28/50
+160/160 - 1s - 4ms/step - loss: 0.0145 - val_loss: 0.0114
+Epoch 29/50
+160/160 - 1s - 4ms/step - loss: 0.0145 - val_loss: 0.0141
+Epoch 30/50
+160/160 - 1s - 4ms/step - loss: 0.0145 - val_loss: 0.0137
+Epoch 31/50
+160/160 - 1s - 4ms/step - loss: 0.0151 - val_loss: 0.0110
+Epoch 32/50
+160/160 - 1s - 4ms/step - loss: 0.0146 - val_loss: 0.0146
+Epoch 33/50
+160/160 - 1s - 4ms/step - loss: 0.0144 - val_loss: 0.0105
+Epoch 34/50
+160/160 - 1s - 4ms/step - loss: 0.0142 - val_loss: 0.0103
+Epoch 35/50
+160/160 - 1s - 4ms/step - loss: 0.0139 - val_loss: 0.0101
+Epoch 36/50
+160/160 - 1s - 4ms/step - loss: 0.0134 - val_loss: 0.0109
+Epoch 37/50
+160/160 - 1s - 4ms/step - loss: 0.0136 - val_loss: 0.0103
+Epoch 38/50
+160/160 - 1s - 4ms/step - loss: 0.0133 - val_loss: 0.0097
+Epoch 39/50
+160/160 - 1s - 4ms/step - loss: 0.0134 - val_loss: 0.0125
+Epoch 40/50
+160/160 - 1s - 4ms/step - loss: 0.0130 - val_loss: 0.0105
+Epoch 41/50
+160/160 - 1s - 4ms/step - loss: 0.0133 - val_loss: 0.0095
+Epoch 42/50
+160/160 - 1s - 4ms/step - loss: 0.0133 - val_loss: 0.0100
+Epoch 43/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0099
+Epoch 44/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0104
+Epoch 45/50
+160/160 - 1s - 4ms/step - loss: 0.0132 - val_loss: 0.0103
+Epoch 46/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0148
+Epoch 47/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0117
+Epoch 48/50
+160/160 - 1s - 4ms/step - loss: 0.0126 - val_loss: 0.0126
+Epoch 49/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0097
+Epoch 50/50
+160/160 - 1s - 5ms/step - loss: 0.0124 - val_loss: 0.0108
+{'R2': 0.5076124009215477, 'RMSE': np.float64(0.10373975316223188), 'MAE': 0.07936180933705973}
+
+Training model with lr_0.01_opt_adam_units_16_do_0.2
+Epoch 1/50
+160/160 - 2s - 11ms/step - loss: 0.0419 - val_loss: 0.0256
+Epoch 2/50
+160/160 - 1s - 4ms/step - loss: 0.0280 - val_loss: 0.0149
+Epoch 3/50
+160/160 - 1s - 4ms/step - loss: 0.0211 - val_loss: 0.0156
+Epoch 4/50
+160/160 - 1s - 4ms/step - loss: 0.0191 - val_loss: 0.0148
+Epoch 5/50
+160/160 - 1s - 4ms/step - loss: 0.0174 - val_loss: 0.0099
+Epoch 6/50
+160/160 - 1s - 4ms/step - loss: 0.0168 - val_loss: 0.0098
+Epoch 7/50
+160/160 - 1s - 4ms/step - loss: 0.0144 - val_loss: 0.0100
+Epoch 8/50
+160/160 - 1s - 4ms/step - loss: 0.0145 - val_loss: 0.0102
+Epoch 9/50
+160/160 - 1s - 4ms/step - loss: 0.0150 - val_loss: 0.0099
+Epoch 10/50
+160/160 - 1s - 4ms/step - loss: 0.0141 - val_loss: 0.0114
+Epoch 11/50
+160/160 - 1s - 4ms/step - loss: 0.0140 - val_loss: 0.0100
+Epoch 12/50
+160/160 - 1s - 4ms/step - loss: 0.0136 - val_loss: 0.0108
+Epoch 13/50
+160/160 - 1s - 4ms/step - loss: 0.0146 - val_loss: 0.0108
+Epoch 14/50
+160/160 - 1s - 4ms/step - loss: 0.0140 - val_loss: 0.0115
+Epoch 15/50
+160/160 - 1s - 4ms/step - loss: 0.0145 - val_loss: 0.0112
+Epoch 16/50
+160/160 - 1s - 4ms/step - loss: 0.0132 - val_loss: 0.0137
+Epoch 17/50
+160/160 - 1s - 4ms/step - loss: 0.0137 - val_loss: 0.0097
+Epoch 18/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0109
+Epoch 19/50
+160/160 - 1s - 4ms/step - loss: 0.0140 - val_loss: 0.0102
+Epoch 20/50
+160/160 - 1s - 4ms/step - loss: 0.0138 - val_loss: 0.0095
+Epoch 21/50
+160/160 - 1s - 4ms/step - loss: 0.0131 - val_loss: 0.0104
+Epoch 22/50
+160/160 - 1s - 5ms/step - loss: 0.0134 - val_loss: 0.0111
+Epoch 23/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0104
+Epoch 24/50
+160/160 - 1s - 4ms/step - loss: 0.0150 - val_loss: 0.0108
+Epoch 25/50
+160/160 - 1s - 4ms/step - loss: 0.0142 - val_loss: 0.0106
+Epoch 26/50
+160/160 - 1s - 4ms/step - loss: 0.0134 - val_loss: 0.0098
+Epoch 27/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0098
+Epoch 28/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0107
+Epoch 29/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0101
+Epoch 30/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0113
+Epoch 31/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0114
+Epoch 32/50
+160/160 - 1s - 4ms/step - loss: 0.0131 - val_loss: 0.0132
+Epoch 33/50
+160/160 - 1s - 4ms/step - loss: 0.0126 - val_loss: 0.0116
+Epoch 34/50
+160/160 - 1s - 4ms/step - loss: 0.0119 - val_loss: 0.0111
+Epoch 35/50
+160/160 - 1s - 4ms/step - loss: 0.0121 - val_loss: 0.0100
+Epoch 36/50
+160/160 - 1s - 4ms/step - loss: 0.0120 - val_loss: 0.0107
+Epoch 37/50
+160/160 - 1s - 4ms/step - loss: 0.0126 - val_loss: 0.0127
+Epoch 38/50
+160/160 - 1s - 4ms/step - loss: 0.0124 - val_loss: 0.0110
+Epoch 39/50
+160/160 - 1s - 4ms/step - loss: 0.0113 - val_loss: 0.0127
+Epoch 40/50
+160/160 - 1s - 4ms/step - loss: 0.0121 - val_loss: 0.0128
+Epoch 41/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0102
+Epoch 42/50
+160/160 - 1s - 4ms/step - loss: 0.0118 - val_loss: 0.0123
+Epoch 43/50
+160/160 - 1s - 4ms/step - loss: 0.0117 - val_loss: 0.0150
+Epoch 44/50
+160/160 - 1s - 4ms/step - loss: 0.0117 - val_loss: 0.0117
+Epoch 45/50
+160/160 - 1s - 4ms/step - loss: 0.0117 - val_loss: 0.0110
+Epoch 46/50
+160/160 - 1s - 4ms/step - loss: 0.0117 - val_loss: 0.0116
+Epoch 47/50
+160/160 - 1s - 4ms/step - loss: 0.0116 - val_loss: 0.0109
+Epoch 48/50
+160/160 - 1s - 4ms/step - loss: 0.0120 - val_loss: 0.0108
+Epoch 49/50
+160/160 - 1s - 4ms/step - loss: 0.0114 - val_loss: 0.0139
+Epoch 50/50
+160/160 - 1s - 4ms/step - loss: 0.0117 - val_loss: 0.0108
+{'R2': 0.5079998120275985, 'RMSE': np.float64(0.10369893385537732), 'MAE': 0.08055883478419794}
+
+Training model with lr_0.01_opt_rmsprop_units_16_do_0.2
+Epoch 1/50
+160/160 - 2s - 10ms/step - loss: 0.0627 - val_loss: 0.0465
+Epoch 2/50
+160/160 - 1s - 4ms/step - loss: 0.0323 - val_loss: 0.0162
+Epoch 3/50
+160/160 - 1s - 4ms/step - loss: 0.0292 - val_loss: 0.0152
+Epoch 4/50
+160/160 - 1s - 4ms/step - loss: 0.0215 - val_loss: 0.0212
+Epoch 5/50
+160/160 - 1s - 4ms/step - loss: 0.0226 - val_loss: 0.0263
+Epoch 6/50
+160/160 - 1s - 4ms/step - loss: 0.0197 - val_loss: 0.0172
+Epoch 7/50
+160/160 - 1s - 4ms/step - loss: 0.0176 - val_loss: 0.0218
+Epoch 8/50
+160/160 - 1s - 4ms/step - loss: 0.0170 - val_loss: 0.0147
+Epoch 9/50
+160/160 - 1s - 4ms/step - loss: 0.0162 - val_loss: 0.0169
+Epoch 10/50
+160/160 - 1s - 4ms/step - loss: 0.0153 - val_loss: 0.0128
+Epoch 11/50
+160/160 - 1s - 4ms/step - loss: 0.0156 - val_loss: 0.0101
+Epoch 12/50
+160/160 - 1s - 4ms/step - loss: 0.0146 - val_loss: 0.0111
+Epoch 13/50
+160/160 - 1s - 4ms/step - loss: 0.0150 - val_loss: 0.0095
+Epoch 14/50
+160/160 - 1s - 4ms/step - loss: 0.0151 - val_loss: 0.0091
+Epoch 15/50
+160/160 - 1s - 4ms/step - loss: 0.0148 - val_loss: 0.0108
+Epoch 16/50
+160/160 - 1s - 4ms/step - loss: 0.0141 - val_loss: 0.0107
+Epoch 17/50
+160/160 - 1s - 4ms/step - loss: 0.0138 - val_loss: 0.0131
+Epoch 18/50
+160/160 - 1s - 4ms/step - loss: 0.0135 - val_loss: 0.0094
+Epoch 19/50
+160/160 - 1s - 4ms/step - loss: 0.0139 - val_loss: 0.0099
+Epoch 20/50
+160/160 - 1s - 4ms/step - loss: 0.0130 - val_loss: 0.0109
+Epoch 21/50
+160/160 - 1s - 4ms/step - loss: 0.0138 - val_loss: 0.0111
+Epoch 22/50
+160/160 - 1s - 4ms/step - loss: 0.0132 - val_loss: 0.0131
+Epoch 23/50
+160/160 - 1s - 4ms/step - loss: 0.0136 - val_loss: 0.0106
+Epoch 24/50
+160/160 - 1s - 4ms/step - loss: 0.0133 - val_loss: 0.0101
+Epoch 25/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0138
+Epoch 26/50
+160/160 - 1s - 4ms/step - loss: 0.0134 - val_loss: 0.0127
+Epoch 27/50
+160/160 - 1s - 4ms/step - loss: 0.0131 - val_loss: 0.0112
+Epoch 28/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0090
+Epoch 29/50
+160/160 - 1s - 4ms/step - loss: 0.0130 - val_loss: 0.0105
+Epoch 30/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0113
+Epoch 31/50
+160/160 - 1s - 4ms/step - loss: 0.0129 - val_loss: 0.0101
+Epoch 32/50
+160/160 - 1s - 4ms/step - loss: 0.0133 - val_loss: 0.0102
+Epoch 33/50
+160/160 - 1s - 4ms/step - loss: 0.0127 - val_loss: 0.0107
+Epoch 34/50
+160/160 - 1s - 4ms/step - loss: 0.0130 - val_loss: 0.0098
+Epoch 35/50
+160/160 - 1s - 4ms/step - loss: 0.0122 - val_loss: 0.0107
+Epoch 36/50
+160/160 - 1s - 4ms/step - loss: 0.0130 - val_loss: 0.0115
+Epoch 37/50
+160/160 - 1s - 4ms/step - loss: 0.0128 - val_loss: 0.0110
+Epoch 38/50
+160/160 - 1s - 4ms/step - loss: 0.0121 - val_loss: 0.0102
+Epoch 39/50
+160/160 - 1s - 4ms/step - loss: 0.0123 - val_loss: 0.0123
+Epoch 40/50
+160/160 - 1s - 4ms/step - loss: 0.0120 - val_loss: 0.0104
+Epoch 41/50
+160/160 - 1s - 4ms/step - loss: 0.0120 - val_loss: 0.0145
+Epoch 42/50
+160/160 - 1s - 4ms/step - loss: 0.0124 - val_loss: 0.0129
+Epoch 43/50
+160/160 - 1s - 4ms/step - loss: 0.0121 - val_loss: 0.0104
+Epoch 44/50
+160/160 - 1s - 4ms/step - loss: 0.0123 - val_loss: 0.0106
+Epoch 45/50
+160/160 - 1s - 4ms/step - loss: 0.0122 - val_loss: 0.0129
+Epoch 46/50
+160/160 - 1s - 4ms/step - loss: 0.0121 - val_loss: 0.0125
+Epoch 47/50
+160/160 - 1s - 4ms/step - loss: 0.0122 - val_loss: 0.0130
+Epoch 48/50
+160/160 - 1s - 4ms/step - loss: 0.0117 - val_loss: 0.0168
+Epoch 49/50
+160/160 - 1s - 4ms/step - loss: 0.0118 - val_loss: 0.0130
+Epoch 50/50
+160/160 - 1s - 4ms/step - loss: 0.0119 - val_loss: 0.0110
+{'R2': 0.49545280323895324, 'RMSE': np.float64(0.10501287674953222), 'MAE': 0.0827692288421365}
+ learning_rate optimizer  lstm_units  dropout_rate       R2     RMSE      MAE
+         0.001      adam          16           0.2 0.567938 0.097177 0.074351
+         0.001   rmsprop          16           0.2 0.507612 0.103740 0.079362
+         0.010      adam          16           0.2 0.508000 0.103699 0.080559
+         0.010   rmsprop          16           0.2 0.495453 0.105013 0.082769
+Best Hyperparameter Combination
+learning_rate       0.001
+optimizer            adam
+lstm_units             16
+dropout_rate          0.2
+R2               0.567938
+RMSE             0.097177
+MAE              0.074351
+Name: 0, dtype: object
+Training Loss: 0.012624
+Validation Loss: 0.009443
+
+Model 1 test results (scaled PM2.5)
+Test Loss (MSE): 0.012082
+R² Score       : 0.7370
+RMSE           : 0.109918
+MAE            : 0.084085
+
+Model 2 test results (scaled PM2.5)
+Test Loss (MSE): 0.013160
+R² Score       : 0.7135
+RMSE           : 0.114716
+MAE            : 0.089820
+real 176.08
+user 180.86
+sys 12.54

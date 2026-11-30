@@ -1,0 +1,40 @@
+Output directory: ./outputs/missing-comparison-mrzluscm
+Daily input rows retained by indicator method: 1096
+Missing values by feature: {'PM2.5': 209, 'precip': 396, 'AOD': 8}
+train: 2022-01-01 through 2024-02-06
+validation: 2024-02-07 through 2024-07-19
+test: 2024-07-20 through 2024-12-31
+interpolate_drop: 609 train, 101 validation, 75 shared test windows; (30, 7) input shape
+missing_indicators: 620 train, 101 validation, 75 shared test windows; (30, 10) input shape
+missing_indicators: training rmsprop, lr=0.001, 50 epochs
+interpolate_drop: training rmsprop, lr=0.001, 50 epochs
+interpolate_drop: finished rmsprop, lr=0.001, 50 epochs, validation loss 0.013740
+interpolate_drop: training adam, lr=0.001, 50 epochs
+missing_indicators: finished rmsprop, lr=0.001, 50 epochs, validation loss 0.013309
+missing_indicators: training adam, lr=0.001, 50 epochs
+interpolate_drop: finished adam, lr=0.001, 50 epochs, validation loss 0.013477
+interpolate_drop: training rmsprop, lr=0.001, 50 epochs
+missing_indicators: finished adam, lr=0.001, 50 epochs, validation loss 0.012733
+missing_indicators: training rmsprop, lr=0.001, 50 epochs
+interpolate_drop: finished rmsprop, lr=0.001, 50 epochs, validation loss 0.013740
+interpolate_drop: training adam, lr=0.01, 50 epochs
+missing_indicators: finished rmsprop, lr=0.001, 50 epochs, validation loss 0.013309
+missing_indicators: training adam, lr=0.01, 50 epochs
+interpolate_drop: finished adam, lr=0.01, 50 epochs, validation loss 0.013390
+interpolate_drop: training rmsprop, lr=0.01, 50 epochs
+missing_indicators: finished adam, lr=0.01, 50 epochs, validation loss 0.011723
+missing_indicators: training rmsprop, lr=0.01, 50 epochs
+interpolate_drop: finished rmsprop, lr=0.01, 50 epochs, validation loss 0.013372
+interpolate_drop: completed 5 training runs; best grid config {'optimizer': 'rmsprop', 'learning_rate': 0.01, 'r2': 0.41884603528628495, 'rmse': np.float64(12.420425465067936), 'mae': 9.636945412795459}
+missing_indicators: finished rmsprop, lr=0.01, 50 epochs, validation loss 0.010742
+missing_indicators: completed 5 training runs; best grid config {'optimizer': 'rmsprop', 'learning_rate': 0.01, 'r2': 0.41833451905977115, 'rmse': np.float64(12.425890326512596), 'mae': 9.577073190437245}
+No supported GPU was found.
+No supported GPU was found.
+            method  model  test_days     r2    rmse     mae
+  interpolate_drop      1         75 0.5099 17.1533 12.7868
+  interpolate_drop      2         75 0.4343 18.4299 13.3182
+missing_indicators      1         75 0.5176 17.0187 12.2255
+missing_indicators      2         75 0.5379 16.6562 12.3125
+real 158.86
+user 307.19
+sys 9.80

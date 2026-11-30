@@ -1,0 +1,6 @@
+seed,test_r2_114,observed_only_r2_86,epochs,device,model
+42,0.652309,0.622319,50,Mac M2 Max CPU,Baseline LSTM
+43,0.678725,0.648082,50,Mac M2 Max CPU,Baseline LSTM
+44,0.697021,0.667096,50,Mac M2 Max CPU,Baseline LSTM
+45,0.676076,0.646316,50,Mac M2 Max CPU,Baseline LSTM
+46,0.652939,0.633660,50,Mac M2 Max CPU,Baseline LSTM

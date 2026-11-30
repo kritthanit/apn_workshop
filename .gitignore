@@ -1,0 +1,25 @@
+# Whitelist: ignore everything, then allow only the report and its code/data.
+/*
+!/.gitignore
+!/README.md
+!/PM25_LSTM_Ensemble_Group_Report_v2.docx
+!/PM25_LSTM_Ensemble_Group_Report_v2.pdf
+!/coding/
+
+/coding/*
+!/coding/dataset_pm25.csv
+!/coding/requirements.txt
+!/coding/kritthanit_lstm_pm2,5.py
+!/coding/pm25_seed_stability.py
+!/coding/pm25_ensemble_seed_grouping.py
+!/coding/pm25_block_bootstrap.py
+!/coding/pm25_ensemble_feature_importance.py
+!/coding/lstm_pm25_missing_comparison.py
+!/coding/lstm_model_1.keras
+!/coding/lstm_model_2.keras
+!/coding/outputs/
+
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

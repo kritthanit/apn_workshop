@@ -1,0 +1,78 @@
+Output directory: ./outputs/original-reference-71it6_va
+Daily input rows retained by indicator method: 1096
+Missing values by feature: {'PM2.5': 209, 'precip': 396, 'AOD': 8}
+Frozen reference: ./outputs/run-ewkehwk_
+Indicator inputs (30, 10); 114 original test dates, 86 with observed targets.
+missing_indicators: training rmsprop, lr=0.001, 50 epochs
+missing_indicators: finished rmsprop, lr=0.001, 50 epochs, validation loss 0.013355
+missing_indicators: training adam, lr=0.001, 50 epochs
+missing_indicators: finished adam, lr=0.001, 50 epochs, validation loss 0.012965
+missing_indicators: training rmsprop, lr=0.001, 50 epochs
+missing_indicators: finished rmsprop, lr=0.001, 50 epochs, validation loss 0.013355
+missing_indicators: training adam, lr=0.01, 50 epochs
+missing_indicators: finished adam, lr=0.01, 50 epochs, validation loss 0.011529
+missing_indicators: training rmsprop, lr=0.01, 50 epochs
+missing_indicators: finished rmsprop, lr=0.01, 50 epochs, validation loss 0.010459
+No supported GPU was found.
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "<python>/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./lstm_pm25_missing_comparison.py", line 230, in train_method
+    **metrics(paired["actual_pm25"], paired["predicted_pm25"])})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./lstm_pm25_missing_comparison.py", line 176, in metrics
+    "r2": r2_score(actual, predicted),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.12/site-packages/sklearn/metrics/_regression.py", line 1288, in r2_score
+    _check_reg_targets_with_floating_dtype(
+  File "./.venv/lib/python3.12/site-packages/sklearn/metrics/_regression.py", line 209, in _check_reg_targets_with_floating_dtype
+    y_type, y_true, y_pred, sample_weight, multioutput = _check_reg_targets(
+                                                         ^^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.12/site-packages/sklearn/metrics/_regression.py", line 115, in _check_reg_targets
+    y_true = check_array(y_true, ensure_2d=False, dtype=dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1090, in check_array
+    _assert_all_finite(
+  File "./.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "./.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./lstm_pm25_missing_comparison.py", line 429, in <module>
+    main()
+  File "./lstm_pm25_missing_comparison.py", line 399, in main
+    run_original_reference(raw, indicator_columns, output, reference, args.epochs)
+  File "./lstm_pm25_missing_comparison.py", line 330, in run_original_reference
+    _, indicator = pool.submit(train_method, method, (windows, metadata), output / method, epochs).result()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "<python>/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+ValueError: Input contains NaN.
+real 148.44
+user 146.35
+sys 5.84
+
+Recovered evaluation from both saved 50-epoch models after correcting test target alignment.
+        scope             method  model  test_days       r2      rmse       mae
+original_test   interpolate_drop      1        114 0.736967 12.329176  9.431514
+original_test   interpolate_drop      2        114 0.713505 12.867303 10.074785
+original_test missing_indicators      1        114 0.434967 18.070328 13.001195
+original_test missing_indicators      2        114 0.571222 15.741472 11.769334
+observed_only   interpolate_drop      1         86 0.704215 13.179456 10.006583
+observed_only   interpolate_drop      2         86 0.684242 13.617163 10.650495
+observed_only missing_indicators      1         86 0.557077 16.127754 11.669246
+observed_only missing_indicators      2         86 0.611288 15.108576 11.321401

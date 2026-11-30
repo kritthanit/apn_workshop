@@ -1,0 +1,9 @@
+# Tested with Python 3.12 on Apple Silicon.
+tensorflow==2.18.1
+tensorflow-metal==1.2.0; sys_platform == "darwin" and platform_machine == "arm64"
+keras==3.15.1
+numpy==2.0.2
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1

@@ -1,0 +1,46 @@
+{
+  "inputs": [
+    "PM2.5",
+    "temp",
+    "dew",
+    "humidity",
+    "precip",
+    "windspeed",
+    "AOD",
+    "PM2.5_missing",
+    "precip_missing",
+    "AOD_missing"
+  ],
+  "training_medians": {
+    "PM2.5": 73.1,
+    "temp": 28.4,
+    "dew": 24.1,
+    "humidity": 79.1,
+    "precip": 0.647,
+    "windspeed": 21.45,
+    "AOD": 0.5198166544444445
+  },
+  "scale": {
+    "PM2.5": 0.008915304606240713,
+    "temp": 0.15384615384615385,
+    "dew": 0.1492537313432836,
+    "humidity": 0.026455026455026457,
+    "precip": 0.0061341414042276506,
+    "windspeed": 0.00998003992015968,
+    "AOD": 0.9442804582907824
+  },
+  "offset": {
+    "PM2.5": -0.029717682020802372,
+    "temp": -3.8153846153846156,
+    "dew": -2.865671641791045,
+    "humidity": -1.4814814814814816,
+    "precip": -6.13414140422765e-06,
+    "windspeed": -0.10279441117764472,
+    "AOD": -0.1713799085097156
+  },
+  "lookback": 30,
+  "reference_run": "./outputs/run-ewkehwk_",
+  "validation_start": "2024-02-06",
+  "test_start": "2024-07-05",
+  "scaler_fit": "Original full cleaned dataset"
+}
